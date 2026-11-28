@@ -1,0 +1,31 @@
+﻿<ContentPage x:Class="CV2FocusCrash.MainPage"
+             Title="CollectionView2 focus crash">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <Label
+            Text="Clicking the button moves keyboard focus into the CollectionView (what Tab does), then replaces its ItemsSource in the same handler. With CollectionViewHandler2 the app terminates with 0xC000027B."
+            LineBreakMode="WordWrap" />
+
+        <Button
+            Grid.Row="1"
+            x:Name="ReproButton"
+            AutomationId="ReproButton"
+            Text="Focus the list, then replace ItemsSource"
+            HorizontalOptions="Start"
+            Clicked="OnReproClicked" />
+
+        <CollectionView
+            Grid.Row="2"
+            x:Name="ItemsList"
+            AutomationId="ItemsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Label Text="{Binding .}" Padding="8" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
